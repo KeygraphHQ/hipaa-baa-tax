@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIPAA (BAA) Tax – The Hidden Cost of Healthcare SaaS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --bg-card: #ffffff;
+            --border-subtle: #e5e7eb;
+            --border-muted: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --accent-dark: #111827;
+            --accent-medium: #374151;
+            --accent-light: #6b7280;
+            --highlight-bg: #f3f4f6;
+            --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-sans); background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+        header { padding: 80px 0 60px; text-align: center; position: relative; }
+        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 28px; animation: fadeInDown 0.6s ease-out; }
+        .badge-dot { width: 6px; height: 6px; background: var(--accent-dark); border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: clamp(48px, 8vw, 80px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; animation: fadeInUp 0.7s ease-out 0.1s both; color: var(--text-primary); }
+        h1 .highlight { position: relative; display: inline-block; }
+        h1 .highlight::after { content: ''; position: absolute; bottom: 8px; left: -4px; right: -4px; height: 12px; background: var(--border-subtle); z-index: -1; }
+        .subtitle { font-size: 18px; color: var(--text-secondary); max-width: 640px; margin: 0 auto 20px; animation: fadeInUp 0.7s ease-out 0.2s both; }
+        .subtitle strong { color: var(--text-primary); font-weight: 600; }
+        .intro { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 32px; margin: 0 0 80px; animation: fadeInUp 0.7s ease-out 0.3s both; }
+        .intro p { color: var(--text-secondary); font-size: 16px; line-height: 1.75; }
+        .intro p strong { color: var(--text-primary); }
+        .intro code { font-family: var(--font-mono); font-size: 14px; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); padding: 3px 8px; border-radius: 6px; color: var(--text-primary); }
+        .section { margin-bottom: 80px; }
+        .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .section-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; background: var(--bg-tertiary); border: 1px solid var(--border-subtle); }
+        .section-title { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+        .section-description { color: var(--text-secondary); font-size: 16px; margin-bottom: 32px; padding-left: 64px; }
+        .table-wrapper { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        thead { background: var(--bg-secondary); }
+        th { text-align: left; padding: 16px 20px; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
+        td { padding: 18px 20px; border-bottom: 1px solid var(--border-muted); color: var(--text-secondary); vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--bg-secondary); }
+        .vendor-name { font-weight: 600; color: var(--text-primary); font-size: 15px; }
+        .price-base { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); }
+        .price-baa { font-family: var(--font-mono); font-size: 13px; color: var(--text-primary); font-weight: 500; }
+        .source-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+        .source-link:hover { color: var(--text-primary); }
+        .source-link svg { width: 14px; height: 14px; opacity: 0.6; }
+        .date-updated { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+        .faq { margin-bottom: 80px; }
+        .faq-item { background: var(--bg-secondary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 24px; }
+        .faq-question { font-weight: 600; color: var(--text-primary); font-size: 16px; margin-bottom: 12px; }
+        .faq-answer { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+        .faq-answer a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border-subtle); transition: border-color 0.2s; }
+        .faq-answer a:hover { border-color: var(--text-primary); }
+        .acknowledgments { background: var(--bg-secondary); border-top: 1px solid var(--border-subtle); padding: 40px 0; }
+        .acknowledgments-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 16px; }
+        .acknowledgments-text { color: var(--text-secondary); font-size: 14px; line-height: 1.8; max-width: 720px; }
+        .acknowledgments-text a { color: var(--text-primary); text-decoration: none; border-bottom: 1px solid var(--border-subtle); transition: border-color 0.2s; }
+        .acknowledgments-text a:hover { border-color: var(--text-primary); }
+        footer { padding: 40px 0; text-align: center; border-top: 1px solid var(--border-subtle); }
+        .footer-copyright { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; }
+        .footer-copyright a { color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+        .footer-copyright a:hover { color: var(--text-primary); }
+        .footer-promo { color: var(--text-secondary); font-size: 14px; }
+        .footer-promo a { color: var(--text-primary); font-weight: 600; text-decoration: none; transition: color 0.2s; }
+        .footer-promo a:hover { text-decoration: underline; }
+        .footer-promo .score { font-family: var(--font-mono); background: var(--bg-tertiary); padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+        @media (max-width: 768px) {
+            header { padding: 60px 0 40px; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .section-description { padding-left: 0; }
+            .intro { padding: 24px; }
+            th, td { padding: 14px 16px; }
+            .table-wrapper { border-radius: 12px; }
+            h1 .highlight::after { bottom: 4px; height: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">
+                <span class="badge-dot"></span>
+                Crowdsourced transparency for healthtech
+            </div>
+            <h1>The <span class="highlight">HIPAA (BAA) Tax</span></h1>
+            <p class="subtitle">A hidden cost that hits healthtech founders when they least expect it.</p>
+        </header>
+        <div class="intro">
+            <p>Many SaaS vendors offer affordable <strong>"Pro" plans</strong> at <code>$20–50/mo</code>, but lock the <strong>Business Associate Agreement (BAA)</strong>—a legal requirement for handling patient data under HIPAA—behind <strong>"Enterprise" plans</strong> that cost <code>$20k–50k/year</code>. This is the HIPAA Tax.</p>
+        </div>
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">🔒</div>
+                <h2 class="section-title">Enterprise Barrier</h2>
+            </div>
+            <p class="section-description">Vendors that require an enterprise upgrade to sign a BAA.</p>
+            <div class="table-wrapper">
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Vendor</th><th>Base Price</th><th>BAA Requirement</th><th>Source</th><th>Updated</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="vendor-name">HubSpot</span></td><td><span class="price-base">Pro: $800/mo</span></td><td><span class="price-baa">Enterprise: $3,600/mo + $3k–7k onboarding</span></td><td><a href="https://www.hubspot.com/products/sensitive-data" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>hubspot.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Typeform</span></td><td><span class="price-base">Plus: $50/mo</span></td><td><span class="price-baa">Enterprise Plan (Contact Sales)</span></td><td><a href="https://help.typeform.com/hc/en-us/articles/4404321307796-Business-Associate-Agreement-BAA" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>typeform.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Monday.com</span></td><td><span class="price-base">Pro: $16/seat/mo</span></td><td><span class="price-baa">Enterprise Plan (Contact Sales)</span></td><td><a href="https://support.monday.com/hc/en-us/articles/360006506699-monday-com-and-HIPAA" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>monday.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Notion</span></td><td><span class="price-base">Plus: $10/user/mo</span></td><td><span class="price-baa">Enterprise Plan (Contact Sales)</span></td><td><a href="https://www.notion.com/help/hipaa" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>notion.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Box</span></td><td><span class="price-base">Business: $15/user/mo</span></td><td><span class="price-baa">Enterprise, Enterprise Plus, or Enterprise Advanced</span></td><td><a href="https://support.box.com/hc/en-us/articles/360044194833-Box-HIPAA-and-HITECH-Overview-and-FAQ" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>box.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Netlify</span></td><td><span class="price-base">Pro: $20/user/mo</span></td><td><span class="price-baa">Enterprise (Contact Sales)</span></td><td><a href="https://www.netlify.com/blog/netlify-launches-a-hipaa-compliant-service-offering/" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>netlify.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Snowflake</span></td><td><span class="price-base">Standard: $2/credit</span></td><td><span class="price-baa">Business Critical: starts at $10,000</span></td><td><a href="https://docs.snowflake.com/en/user-guide/intro-editions" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>snowflake.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="section-header">
+                <div class="section-icon">💳</div>
+                <h2 class="section-title">Compliance Premium</h2>
+            </div>
+            <p class="section-description">Vendors that charge a published add-on fee for BAA access.</p>
+            <div class="table-wrapper">
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Vendor</th><th>Base Price</th><th>BAA Requirement</th><th>Source</th><th>Updated</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="vendor-name">Render</span></td><td><span class="price-base">Professional: $19/user/mo</span></td><td><span class="price-baa">Organization: $29/user/mo + 20% usage fee + $250/mo minimum</span></td><td><a href="https://render.com/docs/hipaa-compliance" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>render.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Railway</span></td><td><span class="price-base">$5/mo minimum</span></td><td><span class="price-baa">$1,000/mo spend threshold</span></td><td><a href="https://docs.railway.com/reference/pricing/plans#committed-spend-tiers" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>railway.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">DigitalOcean</span></td><td><span class="price-base">Droplets: $4/mo</span></td><td><span class="price-baa">Standard Support Plan: $99/mo</span></td><td><a href="https://www.digitalocean.com/trust/hipaa-at-do" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>digitalocean.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Fly.io</span></td><td><span class="price-base">Pay-as-you-go</span></td><td><span class="price-baa">Compliance Support: $99/mo</span></td><td><a href="https://fly.io/calculator" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>fly.io</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Vercel</span></td><td><span class="price-base">Pro: $20/mo</span></td><td><span class="price-baa">Pro Add-on: $350/mo</span></td><td><a href="https://vercel.com/pricing" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>vercel.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Intercom</span></td><td><span class="price-base">Essential: $29/seat/mo</span></td><td><span class="price-baa">Expert: $132/seat/mo</span></td><td><a href="https://www.intercom.com/pricing" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>intercom.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                            <tr><td><span class="vendor-name">Supabase</span></td><td><span class="price-base">Pro: $25/mo</span></td><td><span class="price-baa">Team: $599/mo + HIPAA Add-On (Contact Sales)</span></td><td><a href="https://supabase.com/pricing" target="_blank" class="source-link"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>supabase.com</a></td><td><span class="date-updated">2025-12-02</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section faq">
+            <div class="section-header">
+                <div class="section-icon">❓</div>
+                <h2 class="section-title">FAQ</h2>
+            </div>
+            <div class="faq-item">
+                <p class="faq-question">I'm a vendor and I'd like to update this information.</p>
+                <p class="faq-answer">Please feel free to submit a PR to <a href="https://github.com/KeygraphHQ/hipaa-baa-tax" target="_blank">this page</a>, or reach out at <a href="mailto:hipaa@keygraph.io">hipaa@keygraph.io</a>.</p>
+            </div>
+        </section>
+
+        <section class="acknowledgments">
+            <div class="container">
+                <h3 class="acknowledgments-title">Acknowledgments</h3>
+                <p class="acknowledgments-text">
+                    Inspired by the original <a href="https://sso.tax" target="_blank">SSO Tax</a>, which brought transparency to enterprise SSO pricing. 
+                    Building on the precedent set by <a href="https://github.com/baatax1/baatax" target="_blank">BAA Tax</a>, an earlier effort that never quite took off. 
+                    And finally, sparked by a Bookface comment from a YC founder who got hit by the HIPAA BAA tax while building their healthtech startup.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p class="footer-copyright">© 2025 <a href="https://keygraph.io/" target="_blank">Keygraph, Inc.</a></p>
+            <p class="footer-promo">Check out <a href="https://github.com/KeygraphHQ/shannon">Shannon</a>, our open source AI pentester that scored <span class="score">96.15%</span> on the XBOW benchmark.</p>
+        </footer>
+    </div>
+</body>
+</html>
